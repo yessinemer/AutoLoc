@@ -13,6 +13,7 @@ import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 import tn.esprit.autoloc.tarification.TarificationService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
@@ -172,8 +173,52 @@ public class VehiculeService extends AbstractCrudService<Vehicule>
         return vehiculeRepository.findByStatut(statut);
     }
 
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarqueIgnoreCase(marque);
+    }
+
     public List<Vehicule> findByCategorie(CategorieVehicule categorie) {
         return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    public List<Vehicule> searchByMarque(String marque) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(marque);
+    }
+
+    public List<Vehicule> findByModelePrefix(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWithIgnoreCase(prefixe);
+    }
+
+    public List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    public List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    public List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    public List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueIgnoreCaseAndStatut(marque, statut);
+    }
+
+    public List<Vehicule> findByCategories(Collection<CategorieVehicule> categories) {
+        return vehiculeRepository.findByCategorieIn(categories);
+    }
+
+    public List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueIgnoreCaseAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    public List<Vehicule> findDisponiblesOrderByTarifAsc() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    public List<Vehicule> findAllOrderByTarifDesc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
     public List<Vehicule> findByAgence(Long agenceId) {

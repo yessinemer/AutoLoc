@@ -2,6 +2,7 @@ package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +10,9 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.service.ReservationService;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -29,6 +33,18 @@ public class ReservationController extends AbstractCrudController<Reservation> {
             throw new IllegalStateException("Transition de statut interdite : "
                     + existingEntity.getStatut() + " vers " + nouveauStatut);
         }
+    }
+
+    @GetMapping("/recherche/date-debut-apres")
+    @Operation(summary = "Rechercher les réservations débutant après une date")
+    public List<Reservation> findByDateDebutAfter(@RequestParam LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
+    }
+
+    @GetMapping("/recherche/date-fin-avant")
+    @Operation(summary = "Rechercher les réservations se terminant avant une date")
+    public List<Reservation> findByDateFinBefore(@RequestParam LocalDate date) {
+        return reservationService.findByDateFinBefore(date);
     }
 
     @PatchMapping("/{id}/statut")

@@ -20,6 +20,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     List<Reservation> findByStatut(StatutReservation statut);
 
+    List<Reservation> findByDateDebutAfter(LocalDate date);
+
+    List<Reservation> findByDateFinBefore(LocalDate date);
+
     /** Vrai si le véhicule a déjà une réservation (parmi les statuts donnés) qui chevauche la période. */
     @Query("""
             select count(r) > 0 from Reservation r
