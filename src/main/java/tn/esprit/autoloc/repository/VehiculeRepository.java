@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
@@ -21,9 +22,31 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     boolean existsByImmatriculation(String immatriculation);
 
+    List<Vehicule> findByMarqueIgnoreCase(String marque);
+
     List<Vehicule> findByStatut(StatutVehicule statut);
 
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
+
+    List<Vehicule> findByMarqueContainingIgnoreCase(String marque);
+
+    List<Vehicule> findByModeleStartingWithIgnoreCase(String prefixe);
+
+    List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
+
+    List<Vehicule> findByMarqueIgnoreCaseAndStatut(String marque, StatutVehicule statut);
+
+    List<Vehicule> findByCategorieIn(Collection<CategorieVehicule> categories);
+
+    List<Vehicule> findByMarqueIgnoreCaseAndTarifJournalierLessThan(String marque, BigDecimal tarif);
+
+    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    List<Vehicule> findAllByOrderByTarifJournalierDesc();
 
     List<Vehicule> findByAgence_IdAgence(Long agenceId);
 

@@ -32,6 +32,14 @@ public class ReservationService extends AbstractCrudService<Reservation> {
         return reservationRepository.findByStatut(statut);
     }
 
+    public List<Reservation> findByDateDebutAfter(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    public List<Reservation> findByDateFinBefore(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+
     @Transactional
     public Reservation changerStatut(Long reservationId, StatutReservation nouveauStatut) {
         Reservation reservation = findById(reservationId);

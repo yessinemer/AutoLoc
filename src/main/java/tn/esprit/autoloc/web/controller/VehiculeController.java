@@ -10,12 +10,16 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.service.VehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeInputDTO;
 
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.List;
 
 @RestController
@@ -33,9 +37,87 @@ public class VehiculeController {
     @GetMapping
     @Operation(summary = "Lister les véhicules")
     public List<VehiculeDTO> findAll() {
-        return vehiculeService.findAll().stream()
-                .map(vehiculeMapper::toDto)
-                .toList();
+        return toDtos(vehiculeService.findAll());
+    }
+
+    @GetMapping("/recherche/marque")
+    @Operation(summary = "Rechercher les véhicules par marque")
+    public List<VehiculeDTO> findByMarque(@RequestParam String marque) {
+        return toDtos(vehiculeService.findByMarque(marque));
+    }
+
+    @GetMapping("/recherche/categorie")
+    @Operation(summary = "Rechercher les véhicules par catégorie")
+    public List<VehiculeDTO> findByCategorie(@RequestParam CategorieVehicule categorie) {
+        return toDtos(vehiculeService.findByCategorie(categorie));
+    }
+
+    @GetMapping("/recherche/disponibles")
+    @Operation(summary = "Rechercher les véhicules disponibles")
+    public List<VehiculeDTO> findDisponibles() {
+        return toDtos(vehiculeService.findByStatut(StatutVehicule.DISPONIBLE));
+    }
+
+    @GetMapping("/recherche/marque-contient")
+    @Operation(summary = "Rechercher les véhicules par marque partielle")
+    public List<VehiculeDTO> searchByMarque(@RequestParam String texte) {
+        return toDtos(vehiculeService.searchByMarque(texte));
+    }
+
+    @GetMapping("/recherche/modele-commence-par")
+    @Operation(summary = "Rechercher les véhicules par préfixe de modèle")
+    public List<VehiculeDTO> findByModelePrefix(@RequestParam String prefixe) {
+        return toDtos(vehiculeService.findByModelePrefix(prefixe));
+    }
+
+    @GetMapping("/recherche/tarif/superieur-a-100")
+    @Operation(summary = "Rechercher les véhicules dont le tarif dépasse 100 DT")
+    public List<VehiculeDTO> findTarifAbove100() {
+        return toDtos(vehiculeService.findByTarifJournalierGreaterThan(BigDecimal.valueOf(100)));
+    }
+
+    @GetMapping("/recherche/tarif/inferieur-a-50")
+    @Operation(summary = "Rechercher les véhicules dont le tarif est inférieur à 50 DT")
+    public List<VehiculeDTO> findTarifBelow50() {
+        return toDtos(vehiculeService.findByTarifJournalierLessThan(BigDecimal.valueOf(50)));
+    }
+
+    @GetMapping("/recherche/tarif/superieur-ou-egal-a-80")
+    @Operation(summary = "Rechercher les véhicules dont le tarif est au moins 80 DT")
+    public List<VehiculeDTO> findTarifAtLeast80() {
+        return toDtos(vehiculeService.findByTarifJournalierGreaterThanEqual(BigDecimal.valueOf(80)));
+    }
+
+    @GetMapping("/recherche/marque-disponible")
+    @Operation(summary = "Rechercher les véhicules disponibles par marque")
+    public List<VehiculeDTO> findByMarqueAndAvailable(@RequestParam String marque) {
+        return toDtos(vehiculeService.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE));
+    }
+
+    @GetMapping("/recherche/categorie-suv-berline")
+    @Operation(summary = "Rechercher les véhicules SUV ou berlines")
+    public List<VehiculeDTO> findSuvOrBerline() {
+        return toDtos(vehiculeService.findByCategories(
+                List.of(CategorieVehicule.SUV, CategorieVehicule.BERLINE)));
+    }
+
+    @GetMapping("/recherche/marque-tarif-inferieur-a-100")
+    @Operation(summary = "Rechercher les véhicules par marque avec tarif inférieur à 100 DT")
+    public List<VehiculeDTO> findByMarqueAndTarifBelow100(@RequestParam String marque) {
+        return toDtos(vehiculeService.findByMarqueAndTarifJournalierLessThan(
+                marque, BigDecimal.valueOf(100)));
+    }
+
+    @GetMapping("/recherche/disponibles/tarif-croissant")
+    @Operation(summary = "Lister les véhicules disponibles par tarif croissant")
+    public List<VehiculeDTO> findAvailableByTarifAscending() {
+        return toDtos(vehiculeService.findDisponiblesOrderByTarifAsc());
+    }
+
+    @GetMapping("/recherche/tarif-decroissant")
+    @Operation(summary = "Lister les véhicules par tarif décroissant")
+    public List<VehiculeDTO> findByTarifDescending() {
+        return toDtos(vehiculeService.findAllOrderByTarifDesc());
     }
 
     @GetMapping("/{id}")
@@ -87,5 +169,9 @@ public class VehiculeController {
                                                               @PathVariable Long idEquipement) {
         Vehicule updated = vehiculeService.desaffecterEquipement(id, idEquipement);
         return ResponseEntity.ok(vehiculeMapper.toDto(updated));
+    }
+
+    private List<VehiculeDTO> toDtos(Collection<Vehicule> vehicules) {
+        return vehicules.stream().map(vehiculeMapper::toDto).toList();
     }
 }

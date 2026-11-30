@@ -12,4 +12,6 @@ public interface AgenceRepository extends JpaRepository<Agence, Long> {
     List<Agence> findByVilleIgnoreCase(String ville);
 
     List<Agence> findByNomContainingIgnoreCase(String nom);
+
+    List<Agence> findByNomEndingWithIgnoreCase(String suffixe);
 }

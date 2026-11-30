@@ -23,4 +23,8 @@ public class AgenceService extends AbstractCrudService<Agence> {
     public List<Agence> searchByNom(String nom) {
         return agenceRepository.findByNomContainingIgnoreCase(nom);
     }
+
+    public List<Agence> findByNomSuffix(String suffixe) {
+        return agenceRepository.findByNomEndingWithIgnoreCase(suffixe);
+    }
 }
