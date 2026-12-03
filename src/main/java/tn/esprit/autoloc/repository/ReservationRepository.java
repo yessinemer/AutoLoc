@@ -16,6 +16,16 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     List<Reservation> findByClient_IdClient(Long clientId);
 
+    @Query("select r from Reservation r where r.client.idClient = :idClient")
+    List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
+
+    @Query("""
+            select r.client.idClient, count(r)
+            from Reservation r
+            group by r.client.idClient
+            """)
+    List<Object[]> countReservationsByClient();
+
     List<Reservation> findByVehicule_IdVehicule(Long vehiculeId);
 
     List<Reservation> findByStatut(StatutReservation statut);

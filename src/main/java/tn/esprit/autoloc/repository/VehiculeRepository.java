@@ -50,6 +50,17 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     List<Vehicule> findByAgence_IdAgence(Long agenceId);
 
+    @Query("select v from Vehicule v where v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    @Query("""
+            select v.agence.idAgence, count(v)
+            from Vehicule v
+            where v.agence is not null
+            group by v.agence.idAgence
+            """)
+    List<Object[]> countVehiculesByAgence();
+
     List<Vehicule> findByStatutAndAgence_IdAgence(StatutVehicule statut, Long agenceId);
 
     /** Véhicules (hors maintenance) sans réservation active qui chevauche la période. */
