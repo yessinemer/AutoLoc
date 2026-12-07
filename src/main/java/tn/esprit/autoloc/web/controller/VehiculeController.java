@@ -160,30 +160,6 @@ public class VehiculeController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{id}/affecter-agence/{idAgence}")
-    @Operation(summary = "Rattacher un véhicule à une agence (@ManyToOne)")
-    public ResponseEntity<VehiculeDTO> affecterAgence(@PathVariable Long id,
-                                                       @PathVariable Long idAgence) {
-        Vehicule updated = vehiculeService.affecterVehicule(id, idAgence);
-        return ResponseEntity.ok(vehiculeMapper.toDto(updated));
-    }
-
-    @PutMapping("/{id}/equipements/{idEquipement}")
-    @Operation(summary = "Installer un équipement sur un véhicule (@ManyToMany)")
-    public ResponseEntity<VehiculeDTO> affecterEquipement(@PathVariable Long id,
-                                                           @PathVariable Long idEquipement) {
-        Vehicule updated = vehiculeService.affecterEquipement(id, idEquipement);
-        return ResponseEntity.ok(vehiculeMapper.toDto(updated));
-    }
-
-    @DeleteMapping("/{id}/equipements/{idEquipement}")
-    @Operation(summary = "Retirer un équipement d'un véhicule (@ManyToMany)")
-    public ResponseEntity<VehiculeDTO> desaffecterEquipement(@PathVariable Long id,
-                                                              @PathVariable Long idEquipement) {
-        Vehicule updated = vehiculeService.desaffecterEquipement(id, idEquipement);
-        return ResponseEntity.ok(vehiculeMapper.toDto(updated));
-    }
-
     private List<VehiculeDTO> toDtos(Collection<Vehicule> vehicules) {
         return vehicules.stream().map(vehiculeMapper::toDto).toList();
     }
