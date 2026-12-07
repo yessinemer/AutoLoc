@@ -35,6 +35,18 @@ public class ReservationController extends AbstractCrudController<Reservation> {
         }
     }
 
+    @GetMapping("/par-client/{idClient}")
+    @Operation(summary = "Réservations d'un client (JPQL)")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/statistiques/par-client")
+    @Operation(summary = "Nombre de réservations par client (JPQL)")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
+
     @GetMapping("/recherche/date-debut-apres")
     @Operation(summary = "Rechercher les réservations débutant après une date")
     public List<Reservation> findByDateDebutAfter(@RequestParam LocalDate date) {

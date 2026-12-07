@@ -121,6 +121,18 @@ public class VehiculeController {
         return toDtos(vehiculeService.findAllOrderByTarifDesc());
     }
 
+    @GetMapping("/agence/{idAgence}")
+    @Operation(summary = "Véhicules d'une agence (JPQL)")
+    public List<VehiculeDTO> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return toDtos(vehiculeService.getVehiculesByAgence(idAgence));
+    }
+
+    @GetMapping("/statistiques/par-agence")
+    @Operation(summary = "Nombre de véhicules par agence (JPQL)")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Consulter un véhicule")
     public VehiculeDTO findById(@PathVariable Long id) {
