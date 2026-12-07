@@ -225,6 +225,14 @@ public class VehiculeService extends AbstractCrudService<Vehicule>
         return vehiculeRepository.findByAgence_IdAgence(agenceId);
     }
 
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+
     public List<Vehicule> findDisponibles(LocalDate debut, LocalDate fin,
                                           Collection<StatutReservation> statuts) {
         return vehiculeRepository.findDisponibles(debut, fin, statuts);

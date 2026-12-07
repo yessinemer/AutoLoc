@@ -24,6 +24,14 @@ public class ReservationService extends AbstractCrudService<Reservation> {
         return reservationRepository.findByClient_IdClient(clientId);
     }
 
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
+    }
+
     public List<Reservation> findByVehicule(Long vehiculeId) {
         return reservationRepository.findByVehicule_IdVehicule(vehiculeId);
     }
